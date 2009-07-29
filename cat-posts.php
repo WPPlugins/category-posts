@@ -1,10 +1,10 @@
 <?php
 /*
 Plugin Name: Category Posts Widget
-Plugin URI: http://jameslao.com/
+Plugin URI: http://jameslao.com/2009/07/29/category-posts-widget-2-0/
 Description: Adds a widget that can display a specified number of posts from a single category. Can also set how many widgets to show.
 Author: James Lao	
-Version: 2.0
+Version: 2.1
 Author URI: http://jameslao.com/
 */
 
@@ -26,9 +26,12 @@ function widget($args, $instance) {
 		$instance["title"] = $category_info->name;
 	}
 	
+	// Save old query...
+	$old_query = $wp_query;
+	
 	// Get array of post info.
 	query_posts("showposts=" . $instance["num"] . "&cat=" . $instance["cat"]);
-	global $post; // So we can get the post ID
+	global $post, $wp_query; // So we can get the post ID
 	
 	echo $before_widget;
 	
@@ -64,6 +67,9 @@ function widget($args, $instance) {
 	echo "</ul>\n";
 	
 	echo $after_widget;
+	
+	// Won't even know I was here...
+	$wp_query = $old_query;
 }
 
 /**
