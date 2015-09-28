@@ -4,7 +4,7 @@ Donate link: http://mkrdip.me/donate
 Tags: category, posts, widget, single category widget, posts widget, category recent posts
 Requires at least: 2.8
 Tested up to: 4.3.0
-Stable tag: 4.1.1
+Stable tag: 4.1.2
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Category Posts Widget is a light widget designed to do one thing and do it well:
 * Option to show the post date.
 * Option to show the comment count.
 * Option to make the widget title link to the category page.
-* Option to show/hide the title
+* Option to hide the title
 * Multiple widgets.
 
 = Contribute =
@@ -57,6 +57,11 @@ Automatic installation is the easiest option as WordPress handles the file trans
 * Version 4.0 uses CSS file for styling the widget in front end.
 * Version 3.0 or later version uses WordPress 2.9's built in post thumbnail functionality.
 
+== Frequently Asked Questions ==
+
+= The font-size is different from that of other widgets? =
+
+Please use the option: "Disable widget CSS".
 
 == Screenshots ==
 
@@ -65,10 +70,14 @@ Automatic installation is the easiest option as WordPress handles the file trans
 
 == Changelog ==
 
+4.1.2
+
+* Fixed hide title bug.
+
 4.1.1
 
 * Added option to put thumbnail on top
-* Added option to show/hide the title
+* Added option to hide the title
 * Fixed no background bug.
 
 4.1.0
