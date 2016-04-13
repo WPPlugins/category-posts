@@ -3,8 +3,8 @@ Contributors: mkrdip, mark-k, kometschuh
 Donate link: http://mkrdip.me/donate
 Tags: category, posts, widget, single category widget, posts widget, category recent posts
 Requires at least: 2.8
-Tested up to: 4.4.1
-Stable tag: 4.1.5
+Tested up to: 4.5
+Stable tag: 4.1.6
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,8 @@ We giving you a 50%-special discount code: **'WordPress'**. (Enter it after chec
 = Features =
 * Option to change ordering of posts.
 * Option to show post thumbnail & set dimension by width & height.
+* Option to crop thumbnails with CSS. <a target="_blank" href="http://tiptoppress.com/css-image-crop/">What is 'CSS Image Crop'?</a>
+* Option to set mouse hover effects for post thumbnail.
 * Option to put thumbnail on top
 * Option to hide posts which have no thumbnail.
 * Option to disable widget CSS.
@@ -31,19 +33,18 @@ We giving you a 50%-special discount code: **'WordPress'**. (Enter it after chec
 * Option exclude current post.
 * Option show post author.
 * Set which category the posts should come form.
-* Option to show the post excerpt and how long the excerpt should be.
+* Option to show the post excerpt, set the length, allow links and change 'more' text.
 * Option to show the post date.
 * Option to make the widget date link to the category page.
 * Option to format the outputted date string.
 * Option to show the comment count.
 * Option to make the widget title link to the category page.
 * Option to link to the category page below posts list.
-* Option to hide the title.
+* Option to hide the widget title and post titles.
 * Option to hide widget, if category have currently no posts.
 * Multiple widgets.
 * Multi sites support.
 * Localization support.
-* Generate thumbs from existing images.
 
 = Documentation =
 Formatting date and time: See <a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">Formatting Date and Time</a>.
@@ -74,7 +75,7 @@ Automatic installation is the easiest option as WordPress handles the file trans
 * Version 3.0 or later version uses WordPress 2.9's built in post thumbnail functionality.
 
 == Frequently Asked Questions ==
-= The font-size is different from that of other widgets? =
+= The font-size is different from that of other widgets or Theme elements? =
 Please use the option: "Disable widget CSS".
 
 = I want the title as a link pointing to the selected Categorie page? =
@@ -85,7 +86,15 @@ Enable the check box "Make widget title link".
 2. Front end of the widget using a default WordPress Theme.
 
 == Changelog ==
-= 4.1.5 - February 4 2016 =
+= 4.1.6 - April 13th 2016 =
+* Add option CSS cropping for thumbnails.
+* Add option to set mouse hover effects for post thumbnail.
+* Add option to change the excerpt more text.
+* Add option to allow links in the excerpt
+* Add filter 'widget_title' for the title
+* Add option to hide post titles.
+ 
+= 4.1.5 - February 4th 2016 =
 * Support for multi sites.
 * Support for localization.
 * Generate thumbs from existing images.
