@@ -4,7 +4,7 @@ Donate link: http://mkrdip.me/donate
 Tags: category, posts, widget, single category widget, posts widget, category recent posts
 Requires at least: 2.8
 Tested up to: 4.5
-Stable tag: 4.1.6
+Stable tag: 4.1.7
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,17 +14,17 @@ Adds a widget that shows the most recent posts from a single category.
 Category Posts Widget is a light widget designed to do one thing and do it well: display the most recent posts from a certain category.
 
 = Term and Category based Posts Widget =
-It's the pro version and available at on <a target="_blank" href="http://tiptoppress.com/">Tip Top Press</a> created for big Wordpress sites.
+It's the pro version and available at on [Tip Top Press](http://tiptoppress.com) created for big Wordpress sites.
 We giving you a 50%-special discount code: **'WordPress'**. (Enter it after checkout.)
 = Pro features =
-* Custom Post Types, Terms and Custom Taxonomies
-* Multi selection
-* Different styles, like vertical scrolling ticker
+* Custom Post Types, Terms and Custom Taxonomies.
+* Multi selection.
+* Different styles, like vertical scrolling ticker [Demo](http://demo.tiptoppress.com).
 
 = Features =
 * Option to change ordering of posts.
 * Option to show post thumbnail & set dimension by width & height.
-* Option to crop thumbnails with CSS. <a target="_blank" href="http://tiptoppress.com/css-image-crop/">What is 'CSS Image Crop'?</a>
+* Option to crop thumbnails with CSS. [What is 'CSS Image Crop'?](http://tiptoppress.com/css-image-crop)
 * Option to set mouse hover effects for post thumbnail.
 * Option to put thumbnail on top
 * Option to hide posts which have no thumbnail.
@@ -47,7 +47,7 @@ We giving you a 50%-special discount code: **'WordPress'**. (Enter it after chec
 * Localization support.
 
 = Documentation =
-Formatting date and time: See <a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">Formatting Date and Time</a>.
+Formatting date and time: See [Formatting Date and Time](https://codex.wordpress.org/Formatting_Date_and_Time).
 
 = Contribute =
 While using this plugin if you find any bug or any conflict, please submit an issue at 
@@ -81,11 +81,20 @@ Please use the option: "Disable widget CSS".
 = I want the title as a link pointing to the selected Categorie page? =
 Enable the check box "Make widget title link".
 
+= Parse error: syntax error, unexpected T_FUNCTION in /home/www/blog/wp-content/plugins/category-posts/cat-posts.php on line 58 =
+Some of the features that were used in that version needs PHP 5.3+.
+We apologies for any headache this may cause you, but frankly it is better for you to check with your hosting company how can you upgrade the PHP version that you are using, and not only in order to use this plugin. PHP 5.2 should be considered insecure now, and for your own sake you should upgrade.
+PHP 5.2 is very old and any support for it from the php developers had ended more then 5 years ago [php.net/eol.php](http://php.net/eol.php).
+We know there are peopel how use PHP 5.2 [wordpress.org/about/stats](https://wordpress.org/about/stats/) and we can't imagine this people will have no other problems, if they don't update.
+
 == Screenshots ==
 1. The widget configuration dialog.
 2. Front end of the widget using a default WordPress Theme.
 
 == Changelog ==
+= 4.1.7 - April 14th 2016 =
+* Fixed division by zero bug.
+
 = 4.1.6 - April 13th 2016 =
 * Add option CSS cropping for thumbnails.
 * Add option to set mouse hover effects for post thumbnail.

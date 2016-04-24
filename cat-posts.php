@@ -4,7 +4,7 @@ Plugin Name: Category Posts Widget
 Plugin URI: http://mkrdip.me/category-posts-widget
 Description: Adds a widget that shows the most recent posts from a single category.
 Author: Mrinal Kanti Roy
-Version: 4.1.6
+Version: 4.1.7
 Author URI: http://mkrdip.me
 */
 
@@ -246,14 +246,20 @@ class CategoryPosts extends WP_Widget {
 		override the thumbnail htmo to insert cropping when needed
 	*/
 	function post_thumbnail_html($html, $post_id, $post_thumbnail_id, $size, $attr){
-		if ( empty($this->instance['thumb_w']) || empty($this->instance['thumb_w']))
+		if ( empty($this->instance['thumb_w']) || empty($this->instance['thumb_h']))
 			return $html; // bail out if no full dimensions defined
 
 		$meta = image_get_intermediate_size($post_thumbnail_id,$size);
+		
+		if ( empty( $meta )) {		
+			$post_img = wp_get_attachment_metadata($post_thumbnail_id, $size);
+			$meta['file'] = basename( $post_img['file'] );
+		}
+
 		$origfile = get_attached_file( $post_thumbnail_id, true); // the location of the full file
 		$file =	dirname($origfile) .'/'.$meta['file']; // the location of the file displayed as thumb
 		list( $width, $height ) = getimagesize($file);  // get actual size of the thumb file
-		
+
 		if ($width / $height == $this->instance['thumb_w'] / $this->instance['thumb_h']) {
 			// image is same ratio as asked for, nothing to do here as the browser will handle it correctly
 			;
@@ -305,6 +311,13 @@ class CategoryPosts extends WP_Widget {
 		return ' <a class="cat-post-excerpt-more" href="'. get_permalink($post->ID) . '">' . $this->instance["excerpt_more_text"] . '</a>';
 	}
 
+	/**
+	 * Explicite excerpt
+	 */	
+	function explicite_the_excerpt($text) {
+		return apply_filters('the_content', $text);
+	}
+	
 	/**
 	 * Excerpt allow HTML
 	 */
@@ -428,7 +441,10 @@ class CategoryPosts extends WP_Widget {
 			if( isset( $instance['excerpt_allow_html'] ) ) {
 				remove_filter('get_the_excerpt', 'wp_trim_excerpt');
 				add_filter('the_excerpt', array($this,'allow_html_excerpt'));
+			} else {
+				add_filter('the_excerpt', array($this,'explicite_the_excerpt'));
 			}
+			
 
 			echo $before_widget;
 
@@ -522,7 +538,8 @@ class CategoryPosts extends WP_Widget {
 			remove_filter('excerpt_length', $new_excerpt_length);
 			remove_filter('excerpt_more', array($this,'excerpt_more_filter'));
 			add_filter('get_the_excerpt', 'wp_trim_excerpt');
-			remove_filter('get_the_excerpt', array($this,'allow_html_excerpt'));
+			remove_filter('the_excerpt', array($this,'allow_html_excerpt'));
+			remove_filter('the_excerpt', array($this,'explicite_the_excerpt'));
 			
 			wp_reset_postdata();
 			
@@ -610,7 +627,7 @@ class CategoryPosts extends WP_Widget {
 
 		?>
 		<div class="category-widget-cont">
-            <p><a target="_blank" href="http://tiptoppress.com/terms-tags-and-categories-posts-widget/">Get the Pro Version</a></p>
+            <p><a target="_blank" href="http://tiptoppress.com/term-and-category-based-posts-widget/">Get the Pro Version</a></p>
             <p><a target="_blank" href="http://tiptoppress.com/category-posts-widget/documentation/">Documentation</a></p>
 			<h4><?php _e('Title','categoryposts')?></h4>
 			<div>
@@ -812,13 +829,11 @@ class CategoryPosts extends WP_Widget {
 						<input class="widefat" style="width:60%;" placeholder="<?php _e('... more by this topic','categoryposts')?>" id="<?php echo $this->get_field_id("footer_link"); ?>" name="<?php echo $this->get_field_name("footer_link"); ?>" type="text" value="<?php echo esc_attr($instance["footer_link"]); ?>" />
 					</label>
 				</p>
-			</div>			
-            <h4>Follow us on</h4>
-            <div>
-                <a target="_blank" href="https://www.facebook.com/TipTopPress">Facebook</a> and 
+			</div>
+            <p style="text-align:right;">
+                Follow us on <a target="_blank" href="https://www.facebook.com/TipTopPress">Facebook</a> and 
 				<a target="_blank" href="https://twitter.com/TipTopPress">Twitter</a></br></br>
-				</br>
-            </div>
+            </p>
 		</div>
 		<?php
 	}
