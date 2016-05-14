@@ -3,8 +3,8 @@ Contributors: mkrdip, mark-k, kometschuh
 Donate link: http://mkrdip.me/donate
 Tags: category, posts, widget, single category widget, posts widget, category recent posts
 Requires at least: 2.8
-Tested up to: 4.5
-Stable tag: 4.1.7
+Tested up to: 4.5.2
+Stable tag: 4.1.9
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,18 +14,20 @@ Adds a widget that shows the most recent posts from a single category.
 Category Posts Widget is a light widget designed to do one thing and do it well: display the most recent posts from a certain category.
 
 = Term and Category based Posts Widget =
-It's the pro version and available at on [Tip Top Press](http://tiptoppress.com) created for big Wordpress sites.
-We giving you a 50%-special discount code: **'WordPress'**. (Enter it after checkout.)
+It's the pro version and available on <a target="_blank" href="http://tiptoppress.com/">Tip Top Press.com</a> created for big Wordpress sites.
+
 = Pro features =
-* Custom Post Types, Terms and Custom Taxonomies.
-* Multi selection.
-* Different styles, like vertical scrolling ticker [Demo](http://demo.tiptoppress.com).
+* Custom Post Types, Terms and Custom Taxonomies
+* Multi selection
+* Different styles, like vertical scrolling ticker
+* [Examples on the demo page](http://demo.tiptoppress.com/)
 
 = Features =
 * Option to change ordering of posts.
 * Option to show post thumbnail & set dimension by width & height.
-* Option to crop thumbnails with CSS. [What is 'CSS Image Crop'?](http://tiptoppress.com/css-image-crop)
+* Option to crop thumbnails with CSS. <a target="_blank" href="http://tiptoppress.com/css-image-crop/">What is 'CSS Image Crop'?</a>
 * Option to set mouse hover effects for post thumbnail.
+* Jetpack 'Sharing - Show buttons on posts' support
 * Option to put thumbnail on top
 * Option to hide posts which have no thumbnail.
 * Option to disable widget CSS.
@@ -33,7 +35,7 @@ We giving you a 50%-special discount code: **'WordPress'**. (Enter it after chec
 * Option exclude current post.
 * Option show post author.
 * Set which category the posts should come form.
-* Option to show the post excerpt, set the length, allow links and change 'more' text.
+* Option to show the post excerpt, set the length, allow HTML and change 'more' text.
 * Option to show the post date.
 * Option to make the widget date link to the category page.
 * Option to format the outputted date string.
@@ -47,7 +49,7 @@ We giving you a 50%-special discount code: **'WordPress'**. (Enter it after chec
 * Localization support.
 
 = Documentation =
-Formatting date and time: See [Formatting Date and Time](https://codex.wordpress.org/Formatting_Date_and_Time).
+Formatting date and time: See <a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">Formatting Date and Time</a>.
 
 = Contribute =
 While using this plugin if you find any bug or any conflict, please submit an issue at 
@@ -92,6 +94,17 @@ We know there are peopel how use PHP 5.2 [wordpress.org/about/stats](https://wor
 2. Front end of the widget using a default WordPress Theme.
 
 == Changelog ==
+[Read more on our blog ...](http://tiptoppress.com/category/category-posts-widget/)
+
+= 4.1.9 - May 5th 2016 =
+* Fixed undefined constant.
+
+= 4.1.8 - May 03th 2016 =
+* Add mouse hover effects: blur
+* Add option to choose allowed HTML in the excerpt
+* Add Jetpack 'Sharing - Show buttons on posts' support
+* Fixed division by zero bug (for small uploaded images)
+
 = 4.1.7 - April 14th 2016 =
 * Fixed division by zero bug.
 
