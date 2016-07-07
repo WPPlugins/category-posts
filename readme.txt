@@ -1,10 +1,10 @@
 === Category Posts Widget ===
 Contributors: mkrdip, mark-k, kometschuh
 Donate link: http://mkrdip.me/donate
-Tags: category, posts, widget, single category widget, posts widget, category recent posts
+Tags: category, posts, widget, posts widget, recent posts, category recent posts
 Requires at least: 2.8
 Tested up to: 4.5.2
-Stable tag: 4.1.9
+Stable tag: 4.6.1
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,20 +16,20 @@ Category Posts Widget is a light widget designed to do one thing and do it well:
 = Term and Category based Posts Widget =
 It's the pro version and available on <a target="_blank" href="http://tiptoppress.com/">Tip Top Press</a> created for big Wordpress sites.
 
-We giving you a 20%-special release discount code: **'release'**. (Enter it after checkout and before paying.)
-
 = Pro features =
-* Custom Post Types, Terms and Custom Taxonomies (e.g. WooCommerce products)
+* Custom Post Types, Terms and Custom Taxonomies
 * Multi selection
-* Different styles, like vertical scrolling ticker, Full width
+* Vertical Scrolling News Ticker
 * More [examples on the demo page](http://demo.tiptoppress.com/)
 
 = Features =
+* Shortcode: Use [catposts] [in the content and edit options in the customizer](http://tiptoppress.com/use-shortcode-to-add-category-posts-widget-to-the-content).
 * Option to change ordering of posts.
 * Option to show post thumbnail & set dimension by width & height.
 * Option to crop thumbnails with CSS. <a target="_blank" href="http://tiptoppress.com/css-image-crop/">What is 'CSS Image Crop'?</a>
 * Option to set mouse hover effects for post thumbnail.
-* Jetpack 'Sharing - Show buttons on posts' support
+* Jetpack 'Social buttons on posts' support
+* Option to hide social buttons on output
 * Option to put thumbnail on top
 * Option to hide posts which have no thumbnail.
 * Option to disable widget CSS.
@@ -37,10 +37,8 @@ We giving you a 20%-special release discount code: **'release'**. (Enter it afte
 * Option exclude current post.
 * Option show post author.
 * Set which category the posts should come form.
-* Option to show the post excerpt, set the length, allow HTML and change 'more' text.
-* Option to show the post date.
-* Option to make the widget date link to the category page.
-* Option to format the outputted date string.
+* Option to show the post excerpt, set the length and change 'more' text.
+* Option to show and <a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">format</a> the post date and link to the category page.
 * Option to show the comment count.
 * Option to make the widget title link to the category page.
 * Option to link to the category page below posts list.
@@ -51,7 +49,8 @@ We giving you a 20%-special release discount code: **'release'**. (Enter it afte
 * Localization support.
 
 = Documentation =
-Formatting date and time: See <a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">Formatting Date and Time</a>.
+* [Full documentation](http://tiptoppress.com/category-posts-widget/documentation/).
+* [Widget customizations, modifications and extensions](http://tiptoppress.com/category/widget-customizations-modifications-and-extensions/) for your WordPress site.
 
 = Contribute =
 While using this plugin if you find any bug or any conflict, please submit an issue at 
@@ -94,9 +93,15 @@ We know there are peopel how use PHP 5.2 [wordpress.org/about/stats](https://wor
 == Screenshots ==
 1. The widget configuration dialog.
 2. Front end of the widget using a default WordPress Theme.
+3. Use shortcode [catposts] in the content and edit options in the customizer.
 
 == Changelog ==
 [Read more on our blog ...](http://tiptoppress.com/category/category-posts-widget/)
+
+= 4.6.1 - June 5th 2016 =
+* Add shortcode [catposts] edit options only in the customizer
+* Keep panels open after save.
+* Option to hide social buttons on output.
 
 = 4.1.9 - May 5th 2016 =
 * Fixed undefined constant.
