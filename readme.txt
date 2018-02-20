@@ -1,10 +1,10 @@
-=== Category Posts Widget ===
+ï»¿=== Category Posts Widget ===
 Contributors: mark-k, kometschuh, mkrdip
 Donate link: http://mkrdip.me/donate
 Tags: category, categories, posts, widget, posts widget, recent posts, category recent posts, shortcode, sidebar, excerpt, multiple widgets
 Requires at least: 2.8
 Tested up to: 4.9
-Stable tag: 4.8.1
+Stable tag: 4.8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,13 +34,13 @@ We've also started creating free widget Add-ons for the Premium Widget here: [Wi
 * More examples on the [demo pages](http://demo.tiptoppress.com/?utm_source=wordpress_org&utm_campaign=demo_cpw&utm_medium=web)
 
 = Features =
-* SVG icon support for post formats
-* Template to arrange the post details
+* SVG font-icon support for post formats
+* [Template](http://tiptoppress.com/template-arrange-post-details/) to arrange the post details
 * Premade Templates
-* The Template text can be a placeholder, plain text, HTML or HTML for icons
+* The Template text can be a post details placeholder, plain text, HTML or HTML for SVG font-icons
 * New date format: Time since plublished
 * Filter by post status: Published, scheduled, private
-* New hover effect: SVG icon
+* New hover effect: SVG font-icon
 * Shortcode (Easily change all Shortcode options in the customizer).
 * Support multiple shortcodes at the same post.
 * Add option for post offset (use two or more widgets after another).
@@ -91,11 +91,11 @@ While using this plugin if you find any bug or any conflict, please submit an is
 
 == Installation ==
 = Automatic installation =
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t need to leave your web browser. To do an automatic install of Category Posts Widget,
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you donâ€™t need to leave your web browser. To do an automatic install of Category Posts Widget,
 
 1. log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
-2. In the search field type “Category Posts Widget” and click Search Plugins.
-3. Once you’ve found plugin, you can install it by simply clicking “Install Now”.
+2. In the search field type â€œCategory Posts Widgetâ€ and click Search Plugins.
+3. Once youâ€™ve found plugin, you can install it by simply clicking â€œInstall Nowâ€.
 4. Then, go to plugins page of WordPress admin activate the plugin.
 5. Now, goto the Widgets page of the Appearance section and configure the Category Posts widget.
 
@@ -112,26 +112,18 @@ Automatic installation is the easiest option as WordPress handles the file trans
 
 == Frequently Asked Questions ==
 = Template, placeholder and post detail =
-Here You can control the [Post Detail parts](http://tiptoppress.com/category-posts-widget/documentation-4-8/#Post_details), which appears as part of the post item. All post detail will placed as placeholder. The text in the Template area can be a placeholder, plain text, HTML code or HTML code for icons.
+Here You can control the [Post Detail parts](http://tiptoppress.com/category-posts-widget/documentation-4-8/#Post_details), which appears as part of the post item. All post detail will placed as placeholder. The text in the Template area can be a post details placeholder, plain text, HTML or HTML for SVG icons.
+
+[How it works? and examples.](http://tiptoppress.com/template-arrange-post-details/)
+
+For more layout options please try our premium widget: [Term and Category based Posts Widget](http://tiptoppress.com/term-and-category-based-posts-widget/).
 
 = Use SVG icons =
-For SVG icon HTML we recommend the [WordPress Dashicons](https://developer.wordpress.org/resource/dashicons/), which are included as default and can be used without any icon-font including.
+For SVG font-icon HTML we recommend the [WordPress Dashicons](https://developer.wordpress.org/resource/dashicons/), which are included as default and can be used without any font-icon including.
 
 = How Category Posts Widget work with SiteOrigin Page Builder =
 Please add the widget with shortcode [catposts] inside a editor widget which is placed to a SiteOrigin Page Builder row.
 We also create a YouTube video: [How Category Posts Widget work with SiteOrigin Page Builder](http://tiptoppress.com/how-category-posts-widget-work-with-siteorigin-page-builder/)
-
-= Thumb and Title not able to float left =
-Check the option in the Thumbnails panels > "Show thumbnails above text".
-Then add this custom CSS:
-
-`.cat-post-thumbnail {
-	float: left !important;
-}`
-
-If you use wordpress 4.7 or higher you can [add this custom CSS with the customizer](http://kometschuh.de/Easily-adding-custom-CSS-using-the-WordPress-Theme-customizer.html/?utm_source=wordpress_org&utm_campaign=faq_cpw&utm_medium=web)
-
-For more layout options please try our premium widget: [Term and Category based Posts Widget](http://tiptoppress.com/term-and-category-based-posts-widget/?utm_source=wordpress_org&utm_campaign=faq_cpw&utm_medium=web).
 
 = The font-size is different from that of other widgets or Theme elements? =
 Please use the option: "Disable widget CSS".
@@ -149,7 +141,7 @@ We know there are peopel how use PHP 5.2 [wordpress.org/about/stats](https://wor
 Check also the .htaccess file, if there is an entry for an older PHP version.
 
 == Screenshots ==
-1. Front end of the widget with SVG icon support for post formats, hover effects and the Template text-area.
+1. Front end of the widget with SVG font-icon support for post formats, hover effects and the Template text-area.
 2. Template to arrange the post details with placeholders.
 3. Edit the widget options with the customizer.
 4. Use shortcode [catposts] in the content.
@@ -159,16 +151,20 @@ Check also the .htaccess file, if there is an entry for an older PHP version.
 == Changelog ==
 [Read more on our blog ...](http://tiptoppress.com/category/category-posts-widget?utm_source=wordpress_org&utm_campaign=changelog_cpw&utm_medium=web)
 
+= 4.8.2 - January 30th 2018 =
+* Fixed Adding the widget with the customizer only the title is shown
+* Fixed Recognize "Empty lines" > Next line is a paragraph in the Template in widget areas
+
 = 4.8.1 - January 25th 2018 =
-* Fixed Recognize "Empty lines" > Next line is a paragraph in the Templaste
+* Fixed Recognize "Empty lines" > Next line is a paragraph in the Template
 
 = 4.8 - January 22th 2018 =
-* SVG icon support for post formats
+* SVG font-icon support for post formats
 * Template to arrange the post details
 * Premade Templates
 * Date format: Time since plublished
 * Filter by post status: Published, scheduled, private
-* Hover effect: SVG icon
+* Hover effect: SVG font-icon
 
 = 4.7.4 - October 21th 2017 =
 * Bugfix for filter by post status (note private)

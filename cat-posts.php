@@ -12,7 +12,7 @@ Plugin Name: Category Posts Widget
 Plugin URI: https://wordpress.org/plugins/category-posts/
 Description: Adds a widget that shows the most recent posts from a single category.
 Author: TipTopPress
-Version: 4.8.1
+Version: 4.8.2
 Author URI: http://tiptoppress.com
 Text Domain: category-posts
 Domain Path: /languages
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION        = '4.8.beta2';
+const VERSION        = '4.8.2';
 const DOC_URL        = 'http://tiptoppress.com/category-posts-widget/documentation-4-8?utm_source=widget_cpw&utm_campaign=documentation_4_8_cpw&utm_medium=form';
 const PRO_URL        = 'http://tiptoppress.com/term-and-category-based-posts-widget/?utm_source=widget_cpw&utm_campaign=get_pro_cpw&utm_medium=action_link';
 const SUPPORT_URL    = 'https://wordpress.org/support/plugin/category-posts';
@@ -1165,11 +1165,13 @@ class Widget extends \WP_Widget {
 
 		// Replace empty line with closing and opening DIV.
 		$template_res = trim( $template_res );
-		$template_res = str_replace( "\n\n", '</div><div>', $template_res );
+		$template_res = str_replace( "\n\r", '</div><div>', $template_res ); // in widget areas
+		$template_res = str_replace( "\n\n", '</div><div>', $template_res ); // as shortcode
 		$template_res = '<div>' . $template_res . '</div>';
 
 		// replace new lines with spaces.
-		$template_res = str_replace( "\n\n", ' ', $template_res );
+		$template_res = str_replace( "\n\r", ' ', $template_res ); // in widget areas
+		$template_res = str_replace( "\n\n", ' ', $template_res ); // as shortcode
 
 		$ret .= $template_res;
 
@@ -1255,6 +1257,10 @@ class Widget extends \WP_Widget {
 	 * @since 4.1
 	 */
 	public function widget( $args, $instance ) {
+		
+		if ( 0 === count( $instance ) ) {
+			$instance = default_settings();
+		}		
 
 		extract( $args );
 		$this->instance = $instance;
@@ -1303,8 +1309,6 @@ class Widget extends \WP_Widget {
 			if ( $use_css_cropping ) {
 				// enqueue relevant scripts and parameters to perform cropping
 				// once we support only 4.5+ it can be refactored to use wp_add_inline_script.
-				wp_enqueue_script( 'jquery' ); // just in case the theme or other plugins didn't enqueue it.
-				add_action( 'wp_footer', __NAMESPACE__ . '\change_cropped_image_dimensions', 100 );  // add to the footer the cropping script.
 				$number = $this->number;
 				// a temporary hack to handle difference in the number in a true widget
 				// and the number format expected at the rest of the places.
@@ -1321,6 +1325,8 @@ class Widget extends \WP_Widget {
 						return $a;
 					}
 				);
+				wp_enqueue_script( 'jquery' ); // just in case the theme or other plugins didn't enqueue it.
+				add_action('wp_footer',function () use ($number,$instance) { __NAMESPACE__ . '\\' . change_cropped_image_dimensions($number,$instance);},100);
 			}
 		}
 	}
@@ -1752,7 +1758,7 @@ class Widget extends \WP_Widget {
 				<p><?php esc_html_e( 'Displayed parts', 'category-posts' ); ?></p>
 				<div class="cpwp_ident">
 					<?php
-					echo $this->get_textarea_html( $instance, 'template', esc_html__( 'Template', 'category-posts' ) . ' <a href="#" class="dashicons toggle-template-help dashicons-editor-help imgedit-help-toggle"><span class="screen-reader-text">' . esc_html__( 'Show template help', 'category-posts' ) . '</span></a>', $template, '', true, 5 );
+					echo $this->get_textarea_html( $instance, 'template', esc_html__( 'Template', 'category-posts' ) . ' <a href="#" class="dashicons toggle-template-help dashicons-editor-help imgedit-help-toggle"><span class="screen-reader-text">' . esc_html__( 'Show template help', 'category-posts' ) . '</span></a>', $template, '', true, 8 );
 					preg_match_all( get_template_regex(), $template, $matches );
 					$tags = array();
 					if ( ! empty( $matches[0] ) ) {
@@ -1823,7 +1829,7 @@ class Widget extends \WP_Widget {
 					<p><?php esc_html_e( 'Excerpt settings', 'category-posts' ); ?></p>
 					<div class="cpwp_ident">
 					<?php
-					echo $this->get_number_input_block_html( $instance, 'excerpt_length', esc_html__( 'Excerpt length (words):', 'category-posts' ), get_option( 'posts_per_page' ), 1, 55, '', true );
+					echo $this->get_number_input_block_html( $instance, 'excerpt_length', esc_html__( 'Excerpt length (words):', 'category-posts' ), get_option( 'posts_per_page' ), 1, 200, '', true );
 					echo $this->get_text_input_block_html( $instance, 'excerpt_more_text', esc_html__( 'Excerpt \'more\' text:', 'category-posts' ), '', esc_attr__( '...', 'category-posts' ), true );
 					echo $this->get_checkbox_block_html( $instance, 'excerpt_filters', esc_html__( 'Don\'t override Themes and plugin filters', 'category-posts' ), false, true );
 					?>
@@ -1970,8 +1976,7 @@ add_action( 'widgets_init', __NAMESPACE__ . '\register_widget' );
  *
  * @since 4.7
  */
-function change_cropped_image_dimensions() {
-	?>
+function change_cropped_image_dimensions($number,$widgetsettings) {	?>
 	<script type="text/javascript">
 
 		if (typeof jQuery !== 'undefined')  {
@@ -2036,7 +2041,7 @@ function change_cropped_image_dimensions() {
 					},
 				}
 
-				<?php
+<?php
 				/**
 				 *  The cpw_crop_widgets is an internal filter that is used
 				 *  to gather the ids of the widgets to which apply cropping
@@ -2045,13 +2050,15 @@ function change_cropped_image_dimensions() {
 				 *  in the array while the ratio of width/height be the value
 				 */
 				$widgets_ids = apply_filters( 'cpw_crop_widgets', array() );
-				foreach ( $widgets_ids as $number => $ratio ) {
-				?>
-				cwp_namespace.fluid_images.widget = jQuery('#<?php echo esc_attr( $number ); ?>');
-				cwp_namespace.fluid_images.Widgets['<?php echo esc_attr( $number ); ?>'] = new cwp_namespace.fluid_images.WidgetPosts(cwp_namespace.fluid_images.widget,<?php echo esc_attr( $ratio ); ?>);
-				<?php } ?>
+				foreach ( $widgets_ids as $num => $ratio ) {
+					if($num != $number) {
+						continue;
+					} ?>
+					cwp_namespace.fluid_images.widget = jQuery('#<?php echo esc_attr( $num ); ?>');
+					cwp_namespace.fluid_images.Widgets['<?php echo esc_attr( $num ); ?>'] = new cwp_namespace.fluid_images.WidgetPosts(cwp_namespace.fluid_images.widget,<?php echo esc_attr( $ratio ); ?>);
+<?php			} ?>
 
-				<?php /* do on page load or on resize the browser window */ echo "\r\n"; ?>
+<?php			/* do on page load or on resize the browser window */ echo "\r\n"; ?>
 				jQuery(window).on('load resize', function() {
 					for (var widget in cwp_namespace.fluid_images.Widgets) {
 						cwp_namespace.fluid_images.Widgets[widget].changeImageSize();
@@ -2060,7 +2067,7 @@ function change_cropped_image_dimensions() {
 			});
 		}
 	</script>
-	<?php
+<?php
 }
 
 /*
