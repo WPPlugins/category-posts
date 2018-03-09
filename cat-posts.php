@@ -12,7 +12,7 @@ Plugin Name: Category Posts Widget
 Plugin URI: https://wordpress.org/plugins/category-posts/
 Description: Adds a widget that shows the most recent posts from a single category.
 Author: TipTopPress
-Version: 4.8.2
+Version: 4.8.3
 Author URI: http://tiptoppress.com
 Text Domain: category-posts
 Domain Path: /languages
@@ -441,8 +441,13 @@ class Widget extends \WP_Widget {
 	 * @since 4.1
 	 */
 	public function post_thumbnail_html( $html, $post_id, $post_thumbnail_id, $size, $attr ) {
-		if ( empty( $this->instance['thumb_w'] ) || empty( $this->instance['thumb_h'] ) ) {
-			return $html; // bail out if no full dimensions defined.
+		
+		$use_css_cropping = isset( $this->instance['use_css_cropping'] ) && $this->instance['use_css_cropping'];
+		$empty_dimensions = empty( $this->instance['thumb_w'] ) || empty( $this->instance['thumb_h'] );
+		$thumb = isset( $this->instance['template'] ) && preg_match( '/%thumb%/', $this->instance['template'] );
+		
+		if ( ! ( $use_css_cropping && ! $empty_dimensions && $thumb ) ) {
+			return $html; // If no full dimensions defined, just do not cropping for that image
 		}
 		$meta = image_get_intermediate_size( $post_thumbnail_id, $size );
 
@@ -1305,8 +1310,10 @@ class Widget extends \WP_Widget {
 			wp_reset_postdata();
 
 			$use_css_cropping = isset( $this->instance['use_css_cropping'] ) && $this->instance['use_css_cropping'];
+			$empty_dimensions = empty( $this->instance['thumb_w'] ) || empty( $this->instance['thumb_h'] );
+			$thumb = isset( $this->instance['template'] ) && preg_match( '/%thumb%/', $this->instance['template'] );
 
-			if ( $use_css_cropping ) {
+			if ( $use_css_cropping && ! $empty_dimensions && $thumb ) {
 				// enqueue relevant scripts and parameters to perform cropping
 				// once we support only 4.5+ it can be refactored to use wp_add_inline_script.
 				$number = $this->number;
