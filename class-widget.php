@@ -73,7 +73,7 @@ class Widget extends \WP_Widget {
 					$format = get_post_format() ? : 'standard';
 					$post_format_class = 'cat-post-format cat-post-format-' . $format;
 				}
-				$html = '<figure class="cat-post-crop">' . $html . '</figure>';
+				$html = '<span class="cat-post-crop">' . $html . '</span>';
 			} else {
 				// use_css_cropping is not used.
 				// wrap span.
@@ -117,7 +117,7 @@ class Widget extends \WP_Widget {
 				preg_match( '/(?<=width=")[\d]*/', $post_thumb, $thumb_full_w );
 				preg_match( '/(?<=height=")[\d]*/', $post_thumb, $thumb_full_h );
 				$ratio = $thumb_full_w[0] / $thumb_full_h[0];
-				$size[1] = intval( $size[0] * $ratio );
+				$size[1] = intval( $size[0] / $ratio );
 			}
 		} else {
 			$size = array( get_option( 'thumbnail_size_w', 150 ), get_option( 'thumbnail_size_h', 150 ) ); // yet another form of junk.
@@ -505,7 +505,7 @@ class Widget extends \WP_Widget {
 	public function itemThumb( $instance, $no_link ) {
 		$ret = '';
 
-		if ( ( isset( $instance['default_thunmbnail'] ) && ( 0 !== $instance['default_thunmbnail'] ) ) || has_post_thumbnail() ) {
+		if ( ( isset( $instance['default_thunmbnail'] ) && ( $instance['default_thunmbnail'] ) ) || has_post_thumbnail() ) {
 			$class              = '';
 			$disable_css        = isset( $instance['disable_css'] ) && $instance['disable_css'];
 
@@ -960,7 +960,9 @@ class Widget extends \WP_Widget {
 
 		$this->instance = $instance;
 
-		$instance['offset'] = $start;
+		if($start > 0) {
+			$instance['offset'] = $start;
+		}
 		$number = (int) $number; // sanitize number with the side effect of non
 								// numbers are converted to zero.
 		if ( 0 < $number ) {
