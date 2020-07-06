@@ -4,7 +4,7 @@ Donate link: https://wordpress.org/support/plugin/category-posts/reviews/
 Tags: category, categories, posts, widget, posts widget, recent posts, category recent posts, shortcode, sidebar, excerpt, multiple widgets
 Requires at least: 2.8
 Tested up to: 5.4
-Stable tag: 4.9.4
+Stable tag: 4.9.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,16 +17,17 @@ Category Posts Widget is a light widget designed to do one thing and do it well:
 A premium version of that free widget available at [tiptoppress.com](http://tiptoppress.com/) created for big Wordpress sites.
 
 = Premium features =
-* Image-Slider
-* Post List "Alterations"
-* Full background post images
-* Masonry (responsive layouts), Grid and Column full page layouts
-* More complex ways to filter (ANY, NOT, AND, not include children)
+* Auto-sizing Grid layout
+* Custom field support in the Template
+* Shortcode support in the Template
+* Image-Slider (or News-Ticker)
+* Asymmetrical layouts (Post list alteration)
+* Full background images
+* Masonry responsive grid layout
+* More complex filter (ANY, NOT, AND, ...)
 * Custom Post Types, Events, Products support
-* Add-ons
 * All free features
 * E-Mail support
-* Free trial on localhost
 * More examples on the [demo pages](http://demo.tiptoppress.com/)
 
 = Features =
@@ -125,6 +126,9 @@ The FireFox browser has a coverage of 5%, which we find little. For this 5%, we 
 
 == Changelog ==
 [Read more on our blog ...](http://tiptoppress.com/category/category-posts-widget)
+
+= 4.9.5 - May 12th 2020 =
+* Fixed Widget_Title filter missing parameters
 
 = 4.9.4 - March 2th 2020 =
 * Fixed Delete global click event
