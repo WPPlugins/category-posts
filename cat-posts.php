@@ -12,8 +12,8 @@ Plugin Name: Category Posts Widget
 Plugin URI: https://wordpress.org/plugins/category-posts/
 Description: Adds a widget that shows the most recent posts from a single category.
 Author: TipTopPress
-Version: 4.9.10
-Author URI: http://tiptoppress.com
+Version: 4.9.11
+Author URI: https://tiptoppress.com
 Text Domain: category-posts
 Domain Path: /languages
 */
@@ -25,9 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION        = '4.9.10';
-const DOC_URL        = 'http://tiptoppress.com/category-posts-widget/documentation-4-9/';
-const PRO_URL        = 'http://tiptoppress.com/term-and-category-based-posts-widget/';
+const VERSION        = '4.9.11';
+const DOC_URL        = 'https://tiptoppress.com/category-posts-widget/documentation-4-9/';
+const PRO_URL        = 'https://tiptoppress.com/term-and-category-based-posts-widget/';
 const SUPPORT_URL    = 'https://wordpress.org/support/plugin/category-posts/';
 const SHORTCODE_NAME = 'catposts';
 const SHORTCODE_META = 'categoryPosts-shorcode';
@@ -316,7 +316,7 @@ function get_template_regex() {
  */
 function upgrade_settings( $settings ) {
 
-	if ( 0 === count( $settings ) ) {
+	if ( isset( $setting ) && is_countable( $setting ) && 0 === count( $settings ) ) {
 		return default_settings();
 	}
 
@@ -679,8 +679,9 @@ function shortcode_names( $shortcode_name, $content ) {
  */
 function default_settings() {
 	return array(
-		'title'                  => __( 'Recent Posts', 'category-posts' ),
+		'title'                  => __( 'Category Posts', 'category-posts' ),
 		'title_link'             => false,
+		'title_level'            => 'Initial',
 		'title_link_url'         => '',
 		'hide_title'             => false,
 		'cat'                    => 0,
@@ -691,6 +692,7 @@ function default_settings() {
 		'asc_sort_order'         => false,
 		'exclude_current_post'   => false,
 		'hideNoThumb'            => false,
+		'sticky'                 => false,
 		'footer_link_text'       => '',
 		'footer_link'            => '',
 		'item_title_level'       => 'Inline',

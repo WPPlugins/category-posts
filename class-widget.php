@@ -83,15 +83,24 @@ class Widget extends \WP_Widget {
 		preg_match( '/width="([^"]*)"/i', $html, $array );
 		$pattern = '/\s' . $array[1] . 'px/';
 		$html = preg_replace( $pattern, ' ' . $size[0] . 'px', $html );
+
 		// replace width.
 		$pattern = '/width="' . $array[1] . '"/';
-		$html = preg_replace( $pattern, 'width="' . $size[0] . '"', $html );
+		if ( 0 != $this->instance['thumb_w'] ) {
+			$html = preg_replace( $pattern, 'width="' . $size[0] . '"', $html );
+		} else {
+			$html = preg_replace( $pattern, '', $html );
+		}
 
 		// replace height
 		$array = array();
 		preg_match( '/height="([^"]*)"/i', $html, $array );
 		$pattern = '/height="' . $array[1] . '"/';
-		$html = preg_replace( $pattern, 'height="' . $size[1] . '"', $html );
+		if ( 0 != $this->instance['thumb_h'] ) {
+			$html = preg_replace( $pattern, 'height="' . $size[1] . '"', $html );
+		} else {
+			$html = preg_replace( $pattern, '', $html );
+		}
 
 		$show_post_format = isset( $this->instance['show_post_format'] ) && ( 'none' !== $this->instance['show_post_format'] );
 		if ( $show_post_format || $this->instance['thumb_hover'] ) {
@@ -201,11 +210,14 @@ class Widget extends \WP_Widget {
 		}
 		$sort_order = ( isset( $instance['asc_sort_order'] ) && $instance['asc_sort_order'] ) ? 'ASC' : 'DESC';
 
+		// start sticky posts
+		$ignore_sticky = isset( $instance['sticky'] ) && $instance['sticky'] ? false : true;
+
 		// Get array of post info.
 		$args = array(
 			'orderby'             => $sort_by,
 			'order'               => $sort_order,
-			'ignore_sticky_posts' => 1, // Make sure we do not get stickies out of order.
+			'ignore_sticky_posts' => $ignore_sticky, // Make sure we do not get stickies out of order.
 			'no_found_rows'       => true, // Do not count the total numbers of rows by default.
 		);
 
@@ -301,6 +313,11 @@ class Widget extends \WP_Widget {
 	public function titleHTML( $before_title, $after_title, $instance ) {
 		$ret = '';
 
+		if( in_array( $instance['title_level'], array( 'H1','H2', 'H3', 'H6', 'H5', 'H6') ) ) {
+			$before_title = '';
+			$after_title  = '';
+		}
+
 		// If no title, use the name of the category.
 		if ( ! isset( $instance['title'] ) || ! $instance['title'] ) {
 			$instance['title'] = '';
@@ -310,10 +327,10 @@ class Widget extends \WP_Widget {
 					$instance['title'] = $category_info->name;
 				} else {
 					$instance['cat'] = 0; // For further processing treat it like "all categories".
-					$instance['title'] = __( 'Recent Posts', 'category-posts' );
+					$instance['title'] = __( 'Category Posts', 'category-posts' );
 				}
 			} else {
-				$instance['title'] = __( 'Recent Posts', 'category-posts' );
+				$instance['title'] = __( 'Category Posts', 'category-posts' );
 			}
 		}
 
@@ -340,6 +357,8 @@ class Widget extends \WP_Widget {
 			$ret .= $after_title;
 		}
 
+		$ret = $this->add_heading_level( $instance, $ret, 'title_level' );
+
 		return $ret;
 	}
 
@@ -352,24 +371,26 @@ class Widget extends \WP_Widget {
 	 */
 	public function add_heading_level( $instance, $ret, $key ) {
 
+		$class = ( isset( $instance[ 'disable_theme_styles' ] ) && $instance[ 'disable_theme_styles' ] ) ? '' : ' class="widget-title"';
+
 		switch( $instance[ $key ] ) {
 			case 'H1':
-				$ret = '<h1>' . $ret . '</h1>';
+				$ret = '<h1' . $class . '>' . $ret . '</h1>';
 			break;
 			case 'H2':
-				$ret = '<h2>' . $ret . '</h2>';
+				$ret = '<h2' . $class . '>' . $ret . '</h2>';
 			break;
 			case 'H3':
-				$ret = '<h3>' . $ret . '</h3>';
+				$ret = '<h3' . $class . '>' . $ret . '</h3>';
 			break;
 			case 'H4':
-				$ret = '<h4>' . $ret . '</h4>';
+				$ret = '<h4' . $class . '>' . $ret . '</h4>';
 			break;
 			case 'H5':
-				$ret = '<h5>' . $ret . '</h5>';
+				$ret = '<h5' . $class . '>' . $ret . '</h5>';
 			break;
 			case 'H6':
-				$ret = '<h6>' . $ret . '</h6>';
+				$ret = '<h6' . $class . '>' . $ret . '</h6>';
 			break;
 		}
 
@@ -999,6 +1020,7 @@ class Widget extends \WP_Widget {
 
 		if ( ( 'nothing' === $instance['no_match_handling'] ) || ! empty( $items ) ) {
 			echo $before_widget; // Xss ok. This is how widget actually expected to behave.
+
 			echo $this->titleHTML( $before_title, $after_title, $instance );
 
 			$thumb = isset( $this->instance['template'] ) && preg_match( '/%thumb%/', $this->instance['template'] );
@@ -1181,6 +1203,13 @@ class Widget extends \WP_Widget {
 			<?php echo $this->get_text_input_block_html( $instance, 'title', esc_html__( 'Title', 'category-posts' ), '', true ); ?>
 			<?php echo $this->get_checkbox_block_html( $instance, 'title_link', esc_html__( 'Make widget title link', 'category-posts' ), 0 !== $cat ); ?>
 			<?php echo $this->get_text_input_block_html( $instance, 'title_link_url', esc_html__( 'Title link URL', 'category-posts' ), '', 0 === $cat ); ?>
+			<?php echo $this->get_radio_buttons_block_html( $instance, 'title_level', array( 'Initial', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6' ), esc_html__( 'Heading Level', 'category-posts' ) . ":" .
+				' <a href="#" class="dashicons toggle-title-level-help dashicons-paperclip"><span class="screen-reader-text">' . 
+				esc_html__( 'Show title level help', 'category-posts' ) . '</span></a>', true ); ?>
+			<div class="cat-post-title-level-help" style="display:none;">
+				<p><?php echo __( 'Also, try \'Disable Theme\'s styles\' on General tab to avoid rendering commonly used CSS classes such here widget-title, which often used in Themes to write their CSS selectors and may affect the design.', 'category-posts' ); ?>
+				</p>
+			</div>
 		</div>
 	</div>
 <?php
@@ -1272,6 +1301,7 @@ class Widget extends \WP_Widget {
 			echo $this->get_checkbox_block_html( $instance, 'asc_sort_order', esc_html__( 'Reverse sort order (ascending)', 'category-posts' ), true );
 			echo $this->get_checkbox_block_html( $instance, 'exclude_current_post', esc_html__( 'Exclude current post', 'category-posts' ), true );
 			echo $this->get_checkbox_block_html( $instance, 'hideNoThumb', esc_html__( 'Exclude posts which have no thumbnail', 'category-posts' ), true );
+			echo $this->get_checkbox_block_html( $instance, 'sticky', esc_html__( 'Start with sticky posts', 'category-posts' ), true );
 			?>
 		</div>
 		<?php
@@ -1567,7 +1597,7 @@ class Widget extends \WP_Widget {
 	*/
 	private function get_radio_buttons_block_html( $instance, $key, $values, $label, $visible ) {
 
-		$ret = '<label for="' . esc_attr( $this->get_field_id( $key ) ) . "\">" . $label . ":</label>\n";
+		$ret = '<label for="' . esc_attr( $this->get_field_id( $key ) ) . "\">" . $label . "</label>\n";
 		$ret .= '<span class="cpwp-right">';
 
 		array_map ( function( $value ) use ( &$ret, $instance, $key ) {
@@ -1621,7 +1651,7 @@ class Widget extends \WP_Widget {
 
 		<div class="category-widget-cont">
 			<?php if ( ! class_exists( '\\termcategoryPostsPro\\Widget' ) ) { ?>
-			<p><a target="_blank" href="http://tiptoppress.com/term-and-category-based-posts-widget/"><?php esc_html_e( 'Get the Pro version', 'category-posts' ); ?></a></p>
+			<p><a target="_blank" href="https://tiptoppress.com/term-and-category-based-posts-widget/"><?php esc_html_e( 'Get the Pro version', 'category-posts' ); ?></a></p>
 				<?php
 			}
 			$this->formTitlePanel( $instance );
@@ -1747,7 +1777,7 @@ class Widget extends \WP_Widget {
 					<div class="cpwp_ident">
 					<?php
 						echo $this->get_number_input_block_html( $instance, 'item_title_lines', esc_html__( 'Lines (responsive):', 'category-posts' ), 0, '', '', true );
-						echo $this->get_radio_buttons_block_html( $instance, 'item_title_level', array( 'Inline', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6' ), esc_html__( 'Heading Level', 'category-posts' ), true );
+						echo $this->get_radio_buttons_block_html( $instance, 'item_title_level', array( 'Inline', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6' ), esc_html__( 'Heading Level:', 'category-posts' ), true );
 					?>
 					</div>
 				</div>
@@ -1825,9 +1855,9 @@ class Widget extends \WP_Widget {
 						echo $this->get_number_input_block_html( $instance, 'thumb_h', esc_html__( 'Height:', 'category-posts' ), 1, '', '', true );
 						?>
 						<div class="cat-post-image-dimensions-help" style="display:none;">
-							<p><?php esc_html_e( 'Set one or more dimensions to 0 to not perform a ratio calculation.', 'category-posts' ); ?></p>
-							<p><?php esc_html_e( 'Set both to 0 will use the original image ratio.', 'category-posts' ); ?></p>
-							<p><?php esc_html_e( 'Max-width limits in terms of the total Post width.', 'category-posts' ); ?></p>
+							<p><?php esc_html_e( 'Set one dimensions to 0 the set dimension will be used with the original image ratio.', 'category-posts' ); ?></p>
+							<p><?php esc_html_e( 'Set both dimensions to 0 the original image ratio will be used.', 'category-posts' ); ?></p>
+							<p><?php esc_html_e( 'Max-width limits in relation of the total Post width.', 'category-posts' ); ?></p>
 						</div>
 						<div class="cat-post-thumb-change-size">
 							<p>
