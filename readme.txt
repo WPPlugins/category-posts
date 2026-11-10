@@ -1,105 +1,302 @@
-=== Category Posts Widget ===
-Contributors: mkrdip, mark-k, kometschuh
-Donate link: http://mkrdip.me/donate
-Tags: category, posts, widget, single category widget, posts widget, category recent posts
-Requires at least: 2.8
-Tested up to: 4.5.2
-Stable tag: 4.1.9
-License: GPLv2 or later 
+﻿=== Category Posts Block ===
+Contributors: mark-k, kometschuh, mkrdip
+Donate link: https://wordpress.org/support/plugin/category-posts/reviews/
+Tags: recent posts, latest posts, post list, post thumbnails, load more
+Requires at least: 6.6
+Tested up to: 7.1
+Stable tag: 5.2.0
+Requires PHP: 7.2
+License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a widget that shows the most recent posts from a single category.
+Shows a list of recent posts from a category - with thumbnails, excerpt and a load more button. For posts, pages and the Site Editor.
 
 == Description ==
-Category Posts Widget is a light widget designed to do one thing and do it well: display the most recent posts from a certain category.
+Category Posts Block is a light block designed to do one thing and do it well: display the most recent posts from a certain category.
 
-= Term and Category based Posts Widget =
-It's the pro version and available on <a target="_blank" href="http://tiptoppress.com/">Tip Top Press.com</a> created for big Wordpress sites.
+= Category Posts Block =
+Use the "Category Posts" block in the Gutenberg editor to place the post list anywhere in your content. All options are available in the block sidebar panels: Title, Filter, Details, Thumbnail, Excerpt, Footer, Load more and General. Several blocks can be used on the same page, each with its own settings.
 
-= Pro features =
-* Custom Post Types, Terms and Custom Taxonomies
-* Multi selection
-* Different styles, like vertical scrolling ticker
-* [Examples on the demo page](http://demo.tiptoppress.com/)
+= Term and Category based Posts Block =
+A premium version of that free block available at [tiptoppress.com](https://tiptoppress.com/) created for big Wordpress sites.
+
+= Premium features =
+* Custom Post Types, Events, Products support
+* Tags, custom taxonomies and authors as filters, with ANY, NOT and AND
+* Auto-sizing Grid layout
+* Image-Slider and News-Ticker (horizontal or vertical)
+* Masonry responsive grid layout
+* Query type "Matching" for tags, custom taxonomies, post type archives, author, date and search
+* Custom field support in the Template
+* Asymmetrical list layouts
+* Full background images
+* Shortcode support in the Template
+* Pagination with your own link text and number of links
+* Search term in the title
+* All free features
+* E-Mail support
+* More examples on the [demo pages](https://demo.tiptoppress.com/)
 
 = Features =
-* Option to change ordering of posts.
-* Option to show post thumbnail & set dimension by width & height.
-* Option to crop thumbnails with CSS. <a target="_blank" href="http://tiptoppress.com/css-image-crop/">What is 'CSS Image Crop'?</a>
-* Option to set mouse hover effects for post thumbnail.
-* Jetpack 'Sharing - Show buttons on posts' support
-* Option to put thumbnail on top
-* Option to hide posts which have no thumbnail.
-* Option to disable widget CSS.
-* Set how many posts to show.
-* Option exclude current post.
-* Option show post author.
-* Set which category the posts should come form.
-* Option to show the post excerpt, set the length, allow HTML and change 'more' text.
-* Option to show the post date.
-* Option to make the widget date link to the category page.
-* Option to format the outputted date string.
-* Option to show the comment count.
-* Option to make the widget title link to the category page.
-* Option to link to the category page below posts list.
-* Option to hide the widget title and post titles.
-* Option to hide widget, if category have currently no posts.
-* Multiple widgets.
-* Multi sites support.
-* Localization support.
+* Block for the block editor and Site Editor.
+* Query types: "Default" takes over the query of the page (e.g. archive templates), "Matching" shows posts from the category of the current archive or post, "Custom" uses the block's own filter
+* [Template](https://tiptoppress.com/template-arrange-post-details/) to arrange the post details.
+* The Template text can be a post details placeholder, plain text, HTML or a font-icons.
+* 'Load more' button / Ajax API or pagination
+* Set thumbnail width & height / image crop with CSS (object-fit)
+* Option show post author, comment's count, post date
+* Excerpt length and item title in lines (line-clamp)
+* Option exclude current post, also inside a Query Loop
+* Date range filter
+* Filter by post status: Published, scheduled, private
+* Add option for post offset (use two or more blocks after another)
+* Show the archive title as the block title
+* "Edit template" links in the category and post lists
+* Item Title heading level buttons
+* Option to hide posts which have no thumbnail
+* Set a default thumbnail
+* Option to set mouse hover effects for post thumbnail
+* Fluid images (max-width in %)
+* One thumb dimension can be left empty
+* Font-icon support
+* New date format: Time since published
+* Option to touch device friendly "everything is a link"
+* Hide the block text, if there is no post
+* Classic editor: toolbar button to insert the shortcode
 
 = Documentation =
-Formatting date and time: See <a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">Formatting Date and Time</a>.
+* Full [documentation](https://tiptoppress.com/category-posts-widget/documentation/)
+* Formatting date and time: See <a target="_blank" href="https://codex.wordpress.org/Formatting_Date_and_Time">Formatting Date and Time</a>
 
 = Contribute =
-While using this plugin if you find any bug or any conflict, please submit an issue at 
-[Github](https://github.com/mkrdip/category-posts-widget) (If possible with a pull request). 
+While using this plugin if you find any bug or any conflict, please submit an issue at
+[Github](https://github.com/DanielFloeter/category-posts-widget) (If possible with a pull request).
 
 == Installation ==
 = Automatic installation =
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t need to leave your web browser. To do an automatic install of Category Posts Widget, 
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t need to leave your web browser. To do an automatic install of Category Posts Block
 
-1. log in to your WordPress dashboard, navigate to the Plugins menu and click Add New. 
-2. In the search field type “Category Posts Widget” and click Search Plugins. 
-3. Once you’ve found plugin, you can install it by simply clicking “Install Now”. 
-4. Then, go to plugins page of WordPress admin activate the plugin. 
-5. Now, goto the Widgets page of the Appearance section and configure the Category Posts widget.
+1. Log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
+2. In the search field type “Category Posts Block” and click Search Plugins.
+3. Once you’ve found plugin, you can install it by simply clicking “Install Now”.
+4. Then, go to plugins page of WordPress admin activate the plugin.
+5. Add the "Category Posts Block" to a post, page or template in the editor.
 
 = Manual installation =
 1. Download the plugin.
 2. Upload it to the plugins folder of your blog.
 3. Activate the plugin through the 'Plugins' menu in WordPress
-4. Now, goto the Widgets page of the Appearance section and configure the Category Posts widget.
-
-== Upgrade Notice ==
-* Please consider to re-configure the widget as the latest version has numerous changes from previous.
-* Version 4.0 uses CSS file for styling the widget in front end.
-* Version 3.0 or later version uses WordPress 2.9's built in post thumbnail functionality.
+4. Add the "Category Posts Block" to a post, page or template in the editor.
 
 == Frequently Asked Questions ==
-= The font-size is different from that of other widgets or Theme elements? =
-Please use the option: "Disable widget CSS".
+= Template, placeholder and post detail =
+Here You can control the [Post Detail parts](https://tiptoppress.com/category-posts-widget/documentation/#Post_details), which appears as part of the post item. All post detail will placed as placeholder. The text in the Template area can be a post details placeholder, plain text, HTML or HTML for SVG icons.
+
+[How it works? and examples.](https://tiptoppress.com/template-arrange-post-details/)
+
+For more layout options please try our premium block: [Term and Category based Posts Block](https://tiptoppress.com/term-and-category-based-posts-widget/).
+
+= Use SVG icons =
+For SVG font-icon HTML we recommend the [WordPress Dashicons](https://developer.wordpress.org/resource/dashicons/), which are included as default and can be used without any font-icon including.
+
+= The font-size is different from that of other blocks or Theme elements? =
+Use the option: 'Disable only font style' in the General panel.
 
 = I want the title as a link pointing to the selected Categorie page? =
-Enable the check box "Make widget title link".
-
-= Parse error: syntax error, unexpected T_FUNCTION in /home/www/blog/wp-content/plugins/category-posts/cat-posts.php on line 58 =
-Some of the features that were used in that version needs PHP 5.3+.
-We apologies for any headache this may cause you, but frankly it is better for you to check with your hosting company how can you upgrade the PHP version that you are using, and not only in order to use this plugin. PHP 5.2 should be considered insecure now, and for your own sake you should upgrade.
-PHP 5.2 is very old and any support for it from the php developers had ended more then 5 years ago [php.net/eol.php](http://php.net/eol.php).
-We know there are peopel how use PHP 5.2 [wordpress.org/about/stats](https://wordpress.org/about/stats/) and we can't imagine this people will have no other problems, if they don't update.
+Is just a single category selected in the Filter panel: Enable the check box "Make block title link".
+Is 'All categories' selected in the Filter panel: Use the text field 'Title link URL'.
 
 == Screenshots ==
-1. The widget configuration dialog.
-2. Front end of the widget using a default WordPress Theme.
+1. Front end of the block with SVG font-icon support for post formats, hover effects and post tags.
+2. Block behaviour settings for each user.
+3. The Template text-area with the placeholder buttons to arrange the post details.
+4. The Category Posts block in the editor: Template, item title heading level and excerpt settings.
+5. The Category Posts block in the editor: filter by category, status, date range, sort order and offset.
+6. The Category Posts block used in the Site Editor.
 
 == Changelog ==
-[Read more on our blog ...](http://tiptoppress.com/category/category-posts-widget/)
+[Read more on our blog ...](https://tiptoppress.com/blog/)
+
+= 5.2.0 - November 10th 2026 =
+* Pagination
+* Query types: "Default", "Matching" and "Custom". Take over the query of the page, e.g. on archive templates
+* Show the archive title in the title
+* Transform a Query Loop block into this block
+* Block supports for color, spacing, typography and border
+* "Content" tab in the block sidebar (WordPress 7.0+)
+* "Edit template" links in the category and post lists
+* Bugfixes
+
+= 5.1.2 - October 19th 2026 =
+* Block settings split into Settings and Styles
+* More uniform block settings
+* Thumbnail ratio kept by CSS
+* Bugfixes
+
+= 5.1.1 - September 21st 2026 =
+* Transform to Term and Category Posts based Block
+
+= 5.1.0 - September 12th 2026 =
+* Show the whole image for logos
+* Bugfix Block-supports classes
+* Bugfix Wrap text around image
+
+= 5.0.0 - August 18th 2026 =
+* Category Posts Block for the Gutenberg editor
+
+= 4.9.22 - July 26th 2025 =
+* Calculate the attachment size
+
+= 4.9.21 - June 20th 2025 =
+* Replace classnames with clsx
+
+= 4.9.20 - April 2rd 2025 =
+* Fixed Sanitizes content
+* Fixed Error load more
+
+= 4.9.19 - March 10th 2025 =
+* Fixed Escap data
+
+= 4.9.18 - Oct 12th 2024 =
+* Fixed Sanitize Number fields
+
+= 4.9.17 - Juli 08th 2024 =
+* Fixed Sanitize text field
+
+= 4.9.16 - March 26th 2024 =
+* Fixed Deletion failed
+
+= 4.9.15 - May 2 2023 =
+* Fixed Image size
+
+= 4.9.14 - May 1 2023 =
+* Fixed Array string keys
+* Fixed Date since published
+
+= 4.9.13 - July 22 2021 =
+* Fixed Line number with WordPress 5.8
+
+= 4.9.12 - July 20 2021 =
+* Deprecated jQuery warnings
+
+= 4.9.11 - April 15th 2021 =
+* Wiget title heading level buttons
+* Add sticky posts at start
+
+= 4.9.10 - December 15th 2020 =
+* Fixed Missing load more button
+
+= 4.9.9 - December 9th 2020 =
+* Load more placeholders
+
+= 4.9.8 - November 30th 2020 =
+* Date since published for n-days
+
+= 4.9.7 - November 21th 2020 =
+* Item title in lines (line-clamp)
+* Fixed Column layout
+* Fixed Image Html rendering
+
+= 4.9.6 - November 16th 2020 =
+* Item title heading level buttons
+* Excerpt-more link placeholder
+* Native WordPress filter CSS classes
+* Rework thumb handling
+
+= 4.9.5 - May 12th 2020 =
+* Fixed Widget_Title filter missing parameters
+
+= 4.9.4 - March 2th 2020 =
+* Fixed Delete global click event
+
+= 4.9.3 - March 18th 2020 =
+* Fixed Mouse hover icon and post format indication
+
+= 4.9.2 - Mai 23th 2019 =
+* Fixed Starts with post
+* Fixed Replace the figure-element
+
+= 4.9.1 - Mai 17th 2019 =
+* 'Load more' button / Ajax API
+* Data range filter
+* Text, if there is no post
+* Excerpt length in lines (line-clamp)
+* Image crop with CSS (object-fit)
+* Fluid images (max-width in %).
+* One thumb dimension can be left empty
+* Admin UI: Button to easy add post details placeholder
+* Admin UI: Set / find thumbnail size buttons: +, ¼, ½, 2x, -, ratio and Media sizes
+
+= 4.8.5 - April 02nd 2018 =
+* Fixed Tabs not working
+
+= 4.8.4 - April 02nd 2018 =
+* Fixed Make widget SiteOrigin Page Builder Compatible
+
+= 4.8.3 - March 03th 2018 =
+* Fixed Updated widget with zero for the thumb dimensions caused a JavaScript error
+
+= 4.8.2 - January 30th 2018 =
+* Fixed Adding the widget with the customizer only the title is shown
+* Fixed Recognize "Empty lines" > Next line is a paragraph in the Template in widget areas
+
+= 4.8.1 - January 25th 2018 =
+* Fixed Recognize "Empty lines" > Next line is a paragraph in the Template
+
+= 4.8 - January 22th 2018 =
+* SVG font-icon support for post formats
+* Template to arrange the post details
+* Premade Templates
+* Date format: Time since published
+* Filter by post status: Published, scheduled, private
+* Hover effect: SVG font-icon
+
+= 4.7.4 - October 21th 2017 =
+* Bugfix for filter by post status (note private)
+
+= 4.7.3 - October 10th 2017 =
+* Add option to filter by post status
+* Fixed footer section do not change when switching to and from "all posts"
+
+= 4.7.2 - February 25th 2017 =
+* Add option to disable only the font styles
+* Fixed if option 'Everything is a link' no closing anchor tag
+* Fixed if option 'Everyting is a link' wrong layout
+* Fixed when a manual excerpt is provided, use it instead of generating an automatic one
+* Fixed if option 'Disable the built-in CSS' the thumbnail client-side cropping isn't disabled
+* Fixed if option 'Disable the built-in CSS' title class is not rendered
+* Fixed when having multi shortcodes, clicking on a checkbox label marks in any of them selects the one in the "first"
+* Fixed if option 'CSS crop to requested size' for multi shortcodes
+* Fixed for CSS animation
+
+= 4.7.1 - December 20th 2016 =
+* Support multiple shortcodes in content
+* Add option for post offset (use two or more widgets after another)
+* Fluid images for Responsive Layouts
+* Set a thumbnail as default thumbnail
+* Add option to enable excerpt filters from Themes and plugins
+* Add option to disable social buttons, banner, ... in the excerpt
+* Add dropdownbox entry for 'all' categories
+* Add option to disable subcategories
+* Add insert shortcode buttons to the editor toolbar
+* Use WP user profile for settings ('auto close' and if the shortcode button appears in the editor toolbar)
+* Simple API for external use
+* Support localization with translate.wordpress.org: Portuguese (Brazil) thank you [Henrique Vianna](https://profiles.wordpress.org/hvianna/) and German by [Daniel Floeter](https://profiles.wordpress.org/kometschuh/)
+* Remove allow_html option (Instead we recommend to use the [manual excerpt](https://codex.wordpress.org/Excerpt#How_to_add_excerpts_to_posts) or we support this option furthermore in the [Term Posts Excerpt Extension](https://github.com/tiptoppress/term-posts-excerpt-extension) for the premium version)
+
+= 4.6.2 - August 28th 2016 =
+* Fixed only five widget instances can be costumized with shortcodes.
+* For editing shortcode adds a customizer link to the admin-bar if page/post is in edit mode.
+
+= 4.6.1 - June 5th 2016 =
+* Add shortcode [catposts] edit options only in the customizer
+* Keep panels open after save.
+* Option to hide social buttons on output.
 
 = 4.1.9 - May 5th 2016 =
 * Fixed undefined constant.
 
-= 4.1.8 - May 03th 2016 =
+= 4.1.8 - May 3th 2016 =
 * Add mouse hover effects: blur
 * Add option to choose allowed HTML in the excerpt
 * Add Jetpack 'Sharing - Show buttons on posts' support
@@ -115,11 +312,10 @@ We know there are peopel how use PHP 5.2 [wordpress.org/about/stats](https://wor
 * Add option to allow links in the excerpt
 * Add filter 'widget_title' for the title
 * Add option to hide post titles.
- 
+
 = 4.1.5 - February 4th 2016 =
 * Support for multi sites.
 * Support for localization.
-* Generate thumbs from existing images.
 * Area UI.
 * Meet new plugin author [mark-k](https://profiles.wordpress.org/mark-k/)
 
@@ -149,7 +345,7 @@ We know there are peopel how use PHP 5.2 [wordpress.org/about/stats](https://wor
 * Meet new plugin author [kometschuh](https://profiles.wordpress.org/kometschuh)
 
 = 4.0 =
-* Added CSS file for post styling .
+* Added CSS file for post styling.
 * Now compatible with latest versions of WordPress.
 
 = 3.3 =

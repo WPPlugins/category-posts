@@ -1,0 +1,25 @@
+{
+	"name": "category-posts-block",
+	"version": "5.1.1",
+	"description": "Shows a list of recent posts from a category - with thumbnails, excerpt and a load more button.",
+	"author": "kometschuh",
+	"license": "GPL-2.0-or-later",
+	"main": "build/index.js",
+	"scripts": {
+		"build": "wp-scripts build",
+		"format:js": "wp-scripts format-js",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"start": "wp-scripts start",
+		"test:unit": "wp-scripts test-unit-js",
+		"packages-update": "wp-scripts packages-update"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "^17.1.0",
+		"@wordpress/blocks": "^16.0.0",
+		"@wordpress/i18n": "^6.28.0"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^35.0.0"
+	}
+}
