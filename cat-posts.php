@@ -8,11 +8,11 @@
  */
 
 /*
-Plugin Name: Category Posts Widget
+Plugin Name: Category Posts Block
 Plugin URI: https://wordpress.org/plugins/category-posts/
-Description: Adds a widget that shows the most recent posts from a single category.
+Description: Shows a list of recent posts from a category - with thumbnails, excerpt and a load more button.
 Author: TipTopPress
-Version: 4.9.12
+Version: 5.3.0
 Author URI: https://tiptoppress.com
 Text Domain: category-posts
 Domain Path: /languages
@@ -25,19 +25,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION        = '4.9.12';
-const DOC_URL        = 'https://tiptoppress.com/category-posts-widget/documentation-4-9/';
-const PRO_URL        = 'https://tiptoppress.com/term-and-category-based-posts-widget/';
-const SUPPORT_URL    = 'https://wordpress.org/support/plugin/category-posts/';
-const SHORTCODE_NAME = 'catposts';
-const SHORTCODE_META = 'categoryPosts-shorcode';
-const WIDGET_BASE_ID = 'category-posts';
+const VERSION        	= '5.3.0';
+const DOC_URL        	= 'https://tiptoppress.com/category-posts-widget/documentation/';
+const PRO_URL        	= 'https://demo.tiptoppress.com/';
+const SUPPORT_URL    	= 'https://wordpress.org/support/plugin/category-posts/';
+const SHORTCODE_NAME 	= 'catposts';
+const SHORTCODE_META 	= 'categoryPosts-shorcode';
+const WIDGET_BASE_ID 	= 'category-posts';
+const CONTEXT_WIDGET    = 'widget';
+const CONTEXT_SHORTCODE = 'shortcode';
+const CONTEXT_BLOCK     = 'block';
 
 require_once __DIR__ . '/class-virtual-widget.php';
 require_once __DIR__ . '/class-virtual-widgets-repository.php';
 require_once __DIR__ . '/class-widget.php';
 require_once __DIR__ . '/loadmore.php';
 require_once __DIR__ . '/localizeddate.php';
+require_once __DIR__ . '/cat-posts-block.php';
 
 /**
  *  Adds the "Customize" link to the Toolbar on edit mode.
@@ -92,11 +96,11 @@ function wp_head() {
 	$styles = array();
 
 	foreach ( $widget_repository->getShortcodes() as $widget ) {
-		$widget->getCSSRules( true, $styles );
+		$widget->getCSSRules( CONTEXT_SHORTCODE, $styles );
 	}
 
 	foreach ( $widget_repository->getWidgets() as $widget ) {
-		$widget->getCSSRules( false, $styles );
+		$widget->getCSSRules( CONTEXT_WIDGET, $styles );
 	}
 
 	if ( ! empty( $styles ) ) {
@@ -320,6 +324,18 @@ function upgrade_settings( $settings ) {
 		return default_settings();
 	}
 
+	// Whether $settings carries any of the pre-4.8 display flags that
+	// convert_settings_to_template() knows how to translate. A settings array
+	// that has none of these (e.g. a brand new instance, or a partial override
+	// such as array( 'title' => 'bla' ) passed straight to Virtual_Widget) is not
+	// a legacy instance just because it happens to be non-empty, and should keep
+	// falling through to the default template below instead of being converted
+	// into a bare title-only one.
+	$has_legacy_display_flags = (bool) array_intersect(
+		array( 'thumb', 'thumbTop', 'date', 'hide_post_titles', 'excerpt', 'comment_num', 'author' ),
+		array_keys( $settings )
+	);
+
 	if ( ! isset( $settings['ver'] ) ) {
 		/*
 		 * Pre 4.9 version.
@@ -333,6 +349,23 @@ function upgrade_settings( $settings ) {
 		}
 		if ( isset( $settings['hide_if_empty'] ) ) {
 			unset( $settings['hide_if_empty'] );
+		}
+
+		/*
+		 * Settings saved before the template system existed (pre 4.8) do not have a
+		 * 'template' key. shortcode_settings() and the customizer migration path both
+		 * build one from the old display flags (excerpt, thumb, thumbTop, date,
+		 * comment_num, author) via convert_settings_to_template() before calling this
+		 * function; the widget render path did not, so those choices were silently
+		 * lost the moment wp_parse_args() below filled 'template' in from
+		 * default_settings(). Do the same conversion here so every caller gets it,
+		 * but only when there is an actual legacy flag to convert - a brand new
+		 * instance (or a partial override with no display flags) has nothing to
+		 * convert and should keep falling through to the default template (which
+		 * includes %thumb%).
+		 */
+		if ( $has_legacy_display_flags && ( ! isset( $settings['template'] ) || ! $settings['template'] ) ) {
+			$settings['template'] = convert_settings_to_template( $settings );
 		}
 	} else {
 		if ( version_compare( '4.9.8', $settings['ver']) ) {
@@ -349,6 +382,27 @@ function upgrade_settings( $settings ) {
 	$settings = wp_parse_args( $settings, default_settings() );
 
 	return $settings;
+}
+
+/**
+ * How the list offers more posts: 'none', 'loadmore' or 'pages'.
+ *
+ * The choice exists for the block only. Widgets, shortcodes and blocks saved
+ * before it existed only have the "Enable Load More" checkbox, an empty or
+ * unknown choice is derived from it.
+ *
+ * @param array $settings The widget or block settings.
+ *
+ * @return string 'none', 'loadmore' or 'pages'.
+ *
+ * @since 5.1.3
+ */
+function pagination_type( $settings ) {
+	if ( isset( $settings['pagination_type'] ) && in_array( $settings['pagination_type'], array( 'none', 'loadmore', 'pages' ), true ) ) {
+		return $settings['pagination_type'];
+	}
+
+	return ( isset( $settings['enable_loadmore'] ) && $settings['enable_loadmore'] ) ? 'loadmore' : 'none';
 }
 
 /**
@@ -421,7 +475,7 @@ function add_action_links( $links ) {
 
 	if ( ! class_exists( '\\termcategoryPostsPro\\Widget' ) ) {
 		$pro_link = array(
-			'<a target="_blank" href="' . esc_url( PRO_URL ) . '">' . esc_html__( 'Get the Pro version', 'category-posts' ) . '</a>',
+			'<a target="_blank" style="color:#00a32a;font-weight:700;" href="' . esc_url( PRO_URL ) . '">' . esc_html__( 'Get the Pro version', 'category-posts' ) . '</a>',
 		);
 
 		$links = array_merge( $pro_link, $links );
@@ -449,6 +503,11 @@ add_action( 'widgets_init', __NAMESPACE__ . '\register_widget' );
  **/
 function equal_cover_content_height( $number, $widgetsettings ) {
 
+	// When the text must not wrap the thumbnail, the layout is fully described by the
+	// markup and the CSS itemHTML()/getCSSRules() generate, so the script must not
+	// move the 'cpwp-wrap-text' class around at all.
+	$wrap_text = ! ( isset( $widgetsettings['text_do_not_wrap_thumb'] ) && $widgetsettings['text_do_not_wrap_thumb'] );
+
 	if ( isset( $widgetsettings['template'] ) && preg_match( '/%thumb%|%excerpt%/', $widgetsettings['template'] ) ) :
 		?>
 		<script type="text/javascript">
@@ -459,26 +518,27 @@ function equal_cover_content_height( $number, $widgetsettings ) {
 				cat_posts_namespace.layout_img_size  = cat_posts_namespace.layout_img_size || {};
 
 				cat_posts_namespace.layout_wrap_text = {
-					<?php	/* Handle item */ echo "\r\n"; ?>
-					preWrap : function (widget) {
-						// var _widget = jQuery(widget);
-						jQuery(widget).find('.cat-post-item').each(function(){
-							var _that = jQuery(this);
-							_that.find('p.cpwp-excerpt-text').addClass('cpwp-wrap-text');
-							_that.find('p.cpwp-excerpt-text').closest('div').wrap('<div class="cpwp-wrap-text-stage"></div>');;
-						});
-						return;
-					},
 					<?php	/* Handle add class */ echo "\r\n"; ?>
 					add : function(_this){
-						var _that = jQuery(_this);
-						if (_that.find('p.cpwp-excerpt-text').height() < _that.find('.cat-post-thumbnail').height()) { <?php /* don't move class to do the CSS hack, line's height is smaller as thumb */ echo "\r\n"; ?>
-							_that.find('p.cpwp-excerpt-text').closest('.cpwp-wrap-text-stage').removeClass( "cpwp-wrap-text" );
-							_that.find('p.cpwp-excerpt-text').addClass( "cpwp-wrap-text" ); <?php /* don't do the CSS hack, just set the class */ echo "\r\n"; ?>
-						}else{ <?php /* add the CSS hack, it's needed, text is wrapping, line's height is higher as thumb */ echo "\r\n"; ?>
-							_that.find('p.cpwp-excerpt-text').removeClass( "cpwp-wrap-text" );
-							_that.find('p.cpwp-excerpt-text').closest('.cpwp-wrap-text-stage').addClass( "cpwp-wrap-text" ); <?php /* text is wrapping, do the CSS hack */ echo "\r\n"; ?>
+						var _that  = jQuery(_this),
+							_text  = _that.find('p.cpwp-excerpt-text'),
+							_stage = _text.closest('.cpwp-wrap-text-stage');
+
+						if ( 0 === _text.length ) {
+							return;
 						}
+						<?php	/* Measure from a defined state: the class on the paragraph, so its
+								height is the clamped text height no matter what the server side
+								or a previous run left behind. */ echo "\r\n"; ?>
+						_stage.removeClass( "cpwp-wrap-text" );
+						_text.addClass( "cpwp-wrap-text" );
+
+						if (_text.height() < _that.find('.cat-post-thumbnail').height()) { <?php /* don't move class to do the CSS hack, line's height is smaller as thumb */ echo "\r\n"; ?>
+							return; <?php /* don't do the CSS hack, the class is already on the paragraph */ echo "\r\n"; ?>
+						}
+						<?php /* add the CSS hack, it's needed, text is wrapping, line's height is higher as thumb */ echo "\r\n"; ?>
+						_text.removeClass( "cpwp-wrap-text" );
+						_stage.addClass( "cpwp-wrap-text" );
 						return;
 					},
 					<?php	/* Wait for image is loaded */ echo "\r\n"; ?>
@@ -507,44 +567,51 @@ function equal_cover_content_height( $number, $widgetsettings ) {
 					<?php	/* Handle replace */ echo "\r\n"; ?>
 					replace : function(_this){
 						var _that = jQuery(_this),
-						resp_w = _that.width(),
-						resp_h = _that.height(),
 						orig_w = _that.data('cat-posts-width'),
 						orig_h = _that.data('cat-posts-height');
-						<?php	/* replace height */ echo "\r\n"; ?>
-						if( resp_w < orig_w ){
-							_that.height( resp_w * orig_h / orig_w );
-						} else {
-							_that.height( '' );
+
+						if( ! orig_w || ! orig_h ){
+							return;
 						}
-						return;
-					},
-					<?php	/* Wait for image is loaded */ echo "\r\n"; ?>
-					handleLazyLoading : function(_this) {
-						var width = jQuery(_this).width();
-						<?php	/* image is loaded */ echo "\r\n"; ?>
-						if( 0 !== width ){
-							cat_posts_namespace.layout_img_size.replace(_this);
-						} else {
-							jQuery(_this).one("load", function(){
-								cat_posts_namespace.layout_img_size.replace(_this);
-							});
-						}
+						<?php	/* Hand the ratio to the browser instead of measuring the width here
+								and writing a height calculated from it: an image which is not
+								loaded or not displayed yet has no width to measure. The ratio
+								holds for such an image as well, and it keeps holding when the
+								width changes, without running again. */ echo "\r\n"; ?>
+						_that.css( { 'aspect-ratio' : orig_w + ' / ' + orig_h, 'height' : 'auto' } );
 						return;
 					},
 					setHeight : function (widget) {
 						jQuery(widget).find('.cat-post-item img').each(function(){
-							cat_posts_namespace.layout_img_size.handleLazyLoading(this);
+							cat_posts_namespace.layout_img_size.replace(this);
 						});
 						return;
 					}
 				}
 
-				var widget = jQuery('#<?php echo esc_attr( $number ); ?>');
+				let widget = jQuery('#<?php echo esc_attr( $number ); ?>');
 
+				<?php if ( $wrap_text ) : ?>
+				<?php	/* Gutenberg Editor load or change (DOM changes) */ echo "\r\n"; ?>
+				const observer = new MutationObserver(function () {
+					let widget = jQuery('#<?php echo esc_attr( $number ); ?>');
+					if (widget.length) {
+						cat_posts_namespace.layout_wrap_text.setClass(widget);
+					}
+				});
+
+				observer.observe(document.body, {
+					childList: true,
+					subtree: true,
+					characterData: true
+				});
+				<?php endif; echo "\r\n"; ?>
+
+				<?php	/* DOM ready */ echo "\r\n"; ?>
 				jQuery( document ).ready(function () {
-					cat_posts_namespace.layout_wrap_text.preWrap(widget);
+					<?php if ( $wrap_text ) : ?>
 					cat_posts_namespace.layout_wrap_text.setClass(widget);
+					<?php endif; echo "\r\n"; ?>
 					<?php	/* No ratio calculation if one or more dimensions is set to 0 */ echo "\r\n"; ?>
 					<?php	if ( isset( $widgetsettings['thumb_w'] ) && 0 !== intval( $widgetsettings['thumb_w'] ) &&
 								isset( $widgetsettings['thumb_h'] ) && 0 !== intval( $widgetsettings['thumb_h'] ) ) : echo "\r\n"; ?>
@@ -553,13 +620,25 @@ function equal_cover_content_height( $number, $widgetsettings ) {
 				});
 
 				jQuery(window).on('load resize', function() {
+					<?php if ( $wrap_text ) : ?>
 					cat_posts_namespace.layout_wrap_text.setClass(widget);
+					<?php endif; echo "\r\n"; ?>
 					<?php	/* No ratio calculation if one or more dimensions is set to 0 */ echo "\r\n"; ?>
 					<?php	if ( isset( $widgetsettings['thumb_w'] ) && 0 !== intval( $widgetsettings['thumb_w'] ) &&
 								isset( $widgetsettings['thumb_h'] ) && 0 !== intval( $widgetsettings['thumb_h'] ) ) : echo "\r\n"; ?>
 						cat_posts_namespace.layout_img_size.setHeight(widget);
 					<?php	endif; echo "\r\n"; ?>
 				});
+
+				// low-end mobile
+				<?php if ( $wrap_text ) : ?>
+				cat_posts_namespace.layout_wrap_text.setClass(widget);
+				<?php endif; echo "\r\n"; ?>
+				<?php	/* No ratio calculation if one or more dimensions is set to 0 */ echo "\r\n"; ?>
+				<?php	if ( isset( $widgetsettings['thumb_w'] ) && 0 !== intval( $widgetsettings['thumb_w'] ) &&
+							isset( $widgetsettings['thumb_h'] ) && 0 !== intval( $widgetsettings['thumb_h'] ) ) : echo "\r\n"; ?>
+					cat_posts_namespace.layout_img_size.setHeight(widget);
+				<?php	endif; echo "\r\n"; ?>
 
 			}
 		</script>
@@ -686,6 +765,7 @@ function default_settings() {
 	return array(
 		'title'                  => __( 'Category Posts', 'category-posts' ),
 		'title_link'             => false,
+		'title_link_target'      => false,
 		'title_level'            => 'Initial',
 		'title_link_url'         => '',
 		'hide_title'             => false,
@@ -700,13 +780,16 @@ function default_settings() {
 		'sticky'                 => false,
 		'footer_link_text'       => '',
 		'footer_link'            => '',
+		'footer_link_target'     => false,
 		'item_title_level'       => 'Inline',
 		'item_title_lines'       => 2,
 		'thumb_w'                => get_option( 'thumbnail_size_w', 150 ),
 		'thumb_fluid_width'      => 100,
 		'thumb_h'                => get_option( 'thumbnail_size_h', 150 ),
 		'thumb_hover'            => 'none',
+		'thumb_symbols'          => false,
 		'hide_post_titles'       => false,
+		'excerpt_radio'          => __( 'excerpt', 'category-posts' ),
 		'excerpt_lines'          => 4,
 		'excerpt_length'         => 0,
 		'excerpt_more_text'      => __( '', 'category-posts' ),
@@ -979,12 +1062,13 @@ add_action( 'customize_save_after', __NAMESPACE__ . '\customize_save_after', 100
  *  @since 4.7
  */
 function uninstall() {
+	delete_option( 'cat_posts_admin_links' ); // The template links of 5.2.0, see the branch archive/template-links.
 	delete_option( 'widget-' . WIDGET_BASE_ID ); // delete the option storing the widget options.
 	delete_post_meta_by_key( SHORTCODE_META ); // delete the meta storing the shortcode.
-	delete_metadata( 'user', 0, __NAMESPACE__, '', true );  // delete all user metadata.
+	// delete_metadata( 'user', 0, __NAMESPACE__, '', true );  // delete all user metadata.	// df 2024-03-26 Deletion failed: https://wordpress.org/support/topic/deletion-failed-there-has-been-a-critical-error-on-this-website-5/
 }
 
-register_uninstall_hook( __FILE__, __NAMESPACE__ . 'uninstall' );
+register_uninstall_hook( __FILE__, __NAMESPACE__ . '\uninstall' );
 
 /**
  *  Register the tinymce shortcode plugin
@@ -1059,6 +1143,23 @@ function mce_external_languages( $locales ) {
 }
 
 add_filter( 'mce_external_languages', __NAMESPACE__ . '\mce_external_languages' );
+
+/**
+ *  The Legacy Widget block widget-type filter
+ *
+ *  @param array Excluded widget-types.
+ *
+ *  @return array Widgets which are not available.
+ *
+ *  @since 5.0
+ */
+function hide_as_legacy_widget( $widget_types ) {
+    $widget_types[] = 'category-posts';
+	
+    return $widget_types;
+}
+
+add_filter( 'widget_types_to_hide_from_legacy_widget_block', __NAMESPACE__ . '\hide_as_legacy_widget' );
 
 /*
  * user profile related functions.

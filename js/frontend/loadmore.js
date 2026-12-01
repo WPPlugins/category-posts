@@ -1,6 +1,6 @@
 /**
  * Category Posts Widget
- * https://github.com/tiptoppress/category-posts-widget
+ * https://github.com/DanielFloeter/category-posts-widget
  *
  * JS for the "load more" functionality.
  *
@@ -15,10 +15,10 @@ if (typeof jQuery !== 'undefined') {
 
         // scrollbar
         jQuery('.' + php_settings_var + '-loadmore button').each(function() {
-            if ( jQuery(this).data('scrollto') ) {
-                var _ul = jQuery(this.parentElement.parentElement).find('ul'); // The UL of the widget.
+            if (jQuery(this).data('scrollto')) {
+                var _ul = jQuery(this.parentElement.parentElement).find('ul');
                 _ul.css({
-                    "height":_ul.prop('scrollHeight'),
+                    height: _ul.prop('scrollHeight'),
                 });
             }
         });
@@ -31,54 +31,55 @@ if (typeof jQuery !== 'undefined') {
                 start = _this.data('start'),
                 context = _this.data('context'),
                 url = tiptoppress[php_settings_var].json_root_url,
-                _ul = jQuery(this.parentElement.parentElement).find('ul'), // The UL of the widget.
+                container = jQuery(this).closest('.' + php_settings_var + '-loadmore').parent(),
+                _ul = container.find('ul'),
                 origText = _this.text(),
                 postCount = _this.data('post-count'),
                 loadingText = _this.data('loading'),
                 loadmoreText = _this.data('placeholder'),
-                widgetNumber = jQuery(this).closest("[id*='" + id + "']").attr('id'),
-                scrollHeight = _ul.prop('scrollHeight'), // Scrollbar
-                useScrollTo = _this.data('scrollto'); // Scrollbar
+                widgetNumber = container.attr('id') || jQuery(this).closest("[id*='" + id + "']").attr('id'),
+                scrollHeight = _ul.prop('scrollHeight'),
+                useScrollTo = _this.data('scrollto'),
+                // A list which took over the query of the page sends that query along,
+                // signed. attr() and not data(), which would parse the JSON.
+                inheritedQuery = _this.attr('data-query'),
+                inheritedArgs = inheritedQuery ? '?query=' + encodeURIComponent(inheritedQuery) + '&sig=' + encodeURIComponent(_this.attr('data-sig')) : '';
 
-            // Change the button text to indicate loading.
             _this.text(loadingText);
-            // Get the data from the server
-            jQuery.getJSON(url + '/' + id + '/' + start + '/' + number + '/' + context + '/', function(data) {
-                // appened the returned data to the UL in the returned order.
+
+            jQuery.getJSON(url + '/' + id + '/' + start + '/' + number + '/' + context + '/' + inheritedArgs, function(data) {
                 jQuery.each(data, function(key, li) {
                     _ul.append(li);
-                    // apend returns the _ul, therefor we need to actualy find
-                    // the newly added item.
                     _ul.children().last().trigger('catposts.load_more');
                 });
+
                 if (postCount < start + number) {
                     _this.hide();
                 } else {
-                    loadmoreText = loadmoreText.replace("%step%", start + number - 1);
-                    loadmoreText = loadmoreText.replace("%all%", postCount);
+                    loadmoreText = loadmoreText.replace('%step%', start + number - 1);
+                    loadmoreText = loadmoreText.replace('%all%', postCount);
                     _this.text(loadmoreText);
                     _this.data('start', start + number);
                 }
-            }).done(function() {
-
-                // Scrollbar
+            }).done(function(data) {
                 if (useScrollTo) {
                     _ul.stop().animate({
-                        scrollTop:scrollHeight,
+                        scrollTop: scrollHeight,
                     }, 1000, 'swing');
                 }
 
-                var widget = jQuery('#' + widgetNumber);
-                var widgetImage = jQuery(widget).find('.cat-post-item img').first();
+                if (data && data.length && new RegExp('cat-post-thumbnail|cpwp-excerpt-text').test(data[0])) {
+                    var widget = jQuery('#' + widgetNumber);
+                    var widgetImage = jQuery(widget).find('.cat-post-item img').first();
 
-                // do each time new items are added
-                cat_posts_namespace.layout_wrap_text.preWrap(widget);
-                cat_posts_namespace.layout_wrap_text.setClass(widget);
-                if (0 !== parseInt(widgetImage.data('cat-posts-height')) && 0 !== parseInt(widgetImage.data('cat-posts-width'))) {
-                    cat_posts_namespace.layout_img_size.setHeight(widget);
+                    if (typeof cat_posts_namespace !== 'undefined' && cat_posts_namespace.layout_wrap_text && cat_posts_namespace.layout_img_size) {
+                        cat_posts_namespace.layout_wrap_text.setClass(widget);
+                        if (0 !== parseInt(widgetImage.data('cat-posts-height'), 10) && 0 !== parseInt(widgetImage.data('cat-posts-width'), 10)) {
+                            cat_posts_namespace.layout_img_size.setHeight(widget);
+                        }
+                    }
                 }
             }).fail(function() {
-                // Revert to original text.
                 _this.text(origText);
             });
         });
